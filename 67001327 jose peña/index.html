@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mundo Hamburguesas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo"> Mundo Hamburguesas</div>
+    <div class="nav-buttons" id="navButtons">
+      <!-- Se llena dinámicamente -->
+    </div>
+  </nav>
+
+  <main id="content">
+
+    <!-- LOGIN -->
+    <div id="login" class="page">
+      <h1> Iniciar Sesión</h1>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" id="correo" required>
+        </div>
+
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" id="password" required>
+        </div>
+
+        <button type="submit" class="btn-login">Entrar</button>
+      </form>
+
+      <p class="link-text">
+        ¿No tienes cuenta?
+        <span onclick="showPage('registro')">Regístrate aquí</span>
+      </p>
+
+      <div id="mensajeLogin"></div>
+    </div>
+
+    <!-- REGISTRO -->
+    <div id="registro" class="page">
+      <h1> Registrarse</h1>
+
+      <form id="registroForm">
+        <div class="form-group">
+          <label>Nombre completo</label>
+          <input type="text" id="nombreReg" required>
+        </div>
+
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" id="correoReg" required>
+        </div>
+
+        <div class="form-group">
+          <label>Fecha de nacimiento</label>
+          <input type="date" id="fechaReg" required>
+        </div>
+
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" id="passwordReg" minlength="6" required>
+        </div>
+
+        <button type="submit" class="btn-login">Registrarse</button>
+      </form>
+
+      <p class="link-text">
+        ¿Ya tienes cuenta?
+        <span onclick="showPage('login')">Inicia sesión</span>
+      </p>
+
+      <div id="mensajeRegistro"></div>
+    </div>
+
+    <!-- INICIO ORIGINAL -->
+    <div id="inicio" class="page">
+      <h1>¿Qué son las hamburguesas?</h1>
+      <p>
+        Las hamburguesas son uno de los alimentos más populares del mundo.
+        Consisten en un medallón de carne molida, generalmente de res,
+        colocado dentro de un pan redondo y acompañado de ingredientes
+        como queso, lechuga, tomate y diferentes salsas.
+      </p>
+
+      <h2> Un poco de historia</h2>
+      <p>
+        El origen de la hamburguesa se relaciona con la ciudad de Hamburgo,
+        en Alemania. A finales del siglo XIX, inmigrantes llevaron esta idea
+        a Estados Unidos.
+      </p>
+
+      <h2> Algunas variedades</h2>
+      <div style="margin-top:20px;">
+        <img src="imagenes/hamburguesa-clasica.jpg" width="200">
+        <img src="imagenes/hamburguesa.jpg" width="220">
+      </div>
+
+      <div class="boton-recetas">
+        <button onclick="showPage('recetas')">Ver Recetas </button>
+      </div>
+    </div>
+
+
+    <div id="recetas" class="page">
+      <h1>Recetas de Hamburguesas</h1>
+      <p>Haz clic en la hamburguesa para ver la receta:</p>
+
+      <div class="galeria-recetas">
+        <button class="receta-btn" onclick="showSubReceta('receta1')">
+          <img src="imagenes/hamburguesa-clasica.jpg" alt="Hamburguesa Clásica">
+          <span>Hamburguesa Clásica</span>
+        </button>
+        <button class="receta-btn" onclick="showSubReceta('receta2')">
+          <img src="imagenes/hamburguesa-con-tocino.jpg" alt="Hamburguesa con Tocino">
+          <span>Hamburguesa con Tocino</span>
+        </button>
+        <button class="receta-btn" onclick="showSubReceta('receta3')">
+          <img src="imagenes/hamburguesa-bbq.jpg" alt="Hamburguesa BBQ">
+          <span>Hamburguesa BBQ</span>
+        </button>
+        <button class="receta-btn" onclick="showSubReceta('receta4')">
+          <img src="imagenes/hamburguesa-vegetariana.jpg" alt="Hamburguesa Vegetariana">
+          <span>Hamburguesa Vegetariana</span>
+        </button>
+        <button class="receta-btn" onclick="showSubReceta('receta5')">
+          <img src="imagenes/hamburguesa-doble-queso.jpg" alt="Hamburguesa Doble Queso">
+          <span>Hamburguesa Doble Queso</span>
+        </button>
+        <button class="receta-btn" onclick="showSubReceta('receta6')">
+          <img src="imagenes/hamburguesa-gourmet.jpg" alt="Hamburguesa Gourmet">
+          <span>Hamburguesa Gourmet</span>
+        </button>
+      </div>
+
+      <!-- Detalles de cada receta (inicialmente ocultos) -->
+      <div id="receta1" class="sub-receta page-sub">
+        <h2> Hamburguesa Clásica</h2>
+        <ul>
+          <li>500g carne molida</li>
+          <li>Pan</li>
+          <li>Queso cheddar</li>
+          <li>Lechuga, tomate</li>
+          <li>Sal y pimienta</li>
+        </ul>
+        <p>Preparación: Formar medallones, cocinar 4-5 min por lado, armar con pan y queso.</p>
+      </div>
+
+      <div id="receta2" class="sub-receta page-sub">
+        <h2> Hamburguesa con Tocino</h2>
+        <ul>
+          <li>Carne molida</li>
+          <li>Tocino crujiente</li>
+          <li>Queso</li>
+          <li>Cebolla caramelizada</li>
+          <li>Pan</li>
+        </ul>
+        <p>Preparación: Cocinar carne y tocino, armar con queso y cebolla caramelizada.</p>
+      </div>
+
+      <div id="receta3" class="sub-receta page-sub">
+        <h2> Hamburguesa BBQ</h2>
+        <ul>
+          <li>Carne molida</li>
+          <li>Salsa BBQ</li>
+          <li>Queso cheddar</li>
+          <li>Lechuga y tomate</li>
+          <li>Pan</li>
+        </ul>
+        <p>Preparación: Cocinar la carne, agregar salsa BBQ, queso y vegetales.</p>
+      </div>
+
+      <div id="receta4" class="sub-receta page-sub">
+        <h2> Hamburguesa Vegetariana</h2>
+        <ul>
+          <li>Hamburguesa de garbanzos o lentejas</li>
+          <li>Pan integral</li>
+          <li>Queso (opcional)</li>
+          <li>Lechuga, tomate, pepinillos</li>
+          <li>Salsa al gusto</li>
+        </ul>
+        <p>Preparación: Cocinar la hamburguesa vegetal y armar con pan y vegetales.</p>
+      </div>
+
+      <div id="receta5" class="sub-receta page-sub">
+        <h2> Hamburguesa Doble Queso</h2>
+        <ul>
+          <li>2 medallones de carne</li>
+          <li>Pan</li>
+          <li>2 rebanadas de queso cheddar</li>
+          <li>Lechuga y tomate</li>
+          <li>Sal y pimienta</li>
+        </ul>
+        <p>Preparación: Cocinar ambos medallones, colocar queso entre ellos y armar la hamburguesa.</p>
+      </div>
+
+      <div id="receta6" class="sub-receta page-sub">
+        <h2> Hamburguesa Gourmet</h2>
+        <ul>
+          <li>Carne de res premium</li>
+          <li>Pan brioche</li>
+          <li>Queso azul</li>
+          <li>Rúcula y cebolla caramelizada</li>
+          <li>Salsa especial</li>
+        </ul>
+        <p>Preparación: Cocinar carne, agregar ingredientes gourmet y servir en pan brioche.</p>
+      </div>
+
+    </div> <!-- fin recetas -->
+
+    <!-- Página Acerca de -->
+    <div id="acerca" class="page">
+      <h1>Acerca de esta página</h1>
+      <p>SPA creada con HTML, CSS y JS. El contenido cambia sin recargar la página.</p>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // Mostrar sub-receta
+    function showSubReceta(subId){
+      // Oculta todas
+      let subRecetas = document.querySelectorAll('.page-sub');
+      subRecetas.forEach(sub => sub.style.display = 'none');
+      // Mostrar la seleccionada
+      let seleccion = document.getElementById(subId);
+      if(seleccion) seleccion.style.display = 'block';
+      // Opcional: hacer scroll a la receta
+      seleccion.scrollIntoView({behavior: "smooth"});
+    }
+  </script>
+</body>
+</html>

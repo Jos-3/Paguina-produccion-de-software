@@ -1,0 +1,223 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+  color: #333;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+}
+
+.logo {
+  color: white;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.nav-buttons button {
+  background: transparent;
+  border: 2px solid transparent;
+  color: white;
+  padding: 8px 18px;
+  margin-left: 10px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-buttons button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.nav-buttons button.active {
+  background: white;
+  color: #764ba2;
+  font-weight: bold;
+}
+
+/* Contenido */
+#content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+/* Tarjeta */
+.page {
+  display: none;
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.page h1 {
+  margin-bottom: 15px;
+  color: #764ba2;
+}
+
+.page p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.page.active {
+  display: block;
+}
+
+/* Animación */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.boton-recetas {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center; /* CENTRADO REAL */
+}
+
+.boton-recetas button {
+  background: white;
+  color: #764ba2;
+  border: none;
+  padding: 12px 28px;
+  font-size: 16px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.boton-recetas button:hover {
+  background: #f1f1f1;
+  transform: scale(1.08);
+}
+
+/* Galería de botones de recetas */
+.galeria-recetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* Botones de receta */
+.receta-btn {
+  background: white;
+  border: none;
+  border-radius: 15px;
+  width: 150px;
+  text-align: center;
+  cursor: pointer;
+  padding: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.receta-btn img {
+  width: 120px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.receta-btn span {
+  font-weight: bold;
+  color: #764ba2;
+}
+
+.receta-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* Sub-recetas ocultas inicialmente */
+.page-sub {
+  display: none;
+  background: #fff;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.link-text {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.link-text span {
+  color: #764ba2;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.link-text span:hover {
+  text-decoration: underline;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group input {
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid #ddd;
+}
+
+.btn-login {
+  width: 100%;
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-login:hover {
+  transform: scale(1.05);
+}
+
+#mensajeLogin,
+#mensajeRegistro {
+  margin-top: 10px;
+  text-align: center;
+  font-weight: bold;
+}
